@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ranju 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 80px;
+    font-size: 2.5em;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 15px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes { background: #ff1493; color: white; }
+.no { background: white; color: #ff1493; }
+
+.hidden { display: none; }
+
+.glow {
+    font-size: 3.5em;
+    margin-top: 50px;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493; }
+}
+
+.big-love {
+    font-size: 3em;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow">Ranju 💖</div>
+
+<!-- STEP 1 -->
+<div id="step1">
+    <h1 id="question">Will you be my Valentine?</h1>
+    <button class="yes" onclick="startFlow()">Yes 💕</button>
+    <button class="no" onclick="noLoop()">No 😏</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+    <h1>Choose your gift 🎁</h1>
+    <button class="yes" onclick="nextStep(3)">Cute Hoodie 🧥</button>
+    <button class="yes" onclick="nextStep(3)">Earpods 🎧</button>
+    <button class="yes" onclick="nextStep(3)">Mystery Surprise 😌</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+    <h1>Pick our date plan 💘</h1>
+    <button class="yes" onclick="nextStep(4)">Romantic Dinner 🍝</button>
+    <button class="yes" onclick="nextStep(4)">Movie Night 🎬</button>
+    <button class="yes" onclick="nextStep(4)">Long Drive 🚗</button>
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="hidden">
+    <h1>Choose your coupon 😌</h1>
+    <button class="yes" onclick="finalStep()">1 Free Tight Hug 🤗</button>
+    <button class="yes" onclick="finalStep()">1 "You Were Right" Pass 😏</button>
+    <button class="yes" onclick="finalStep()">Unlimited Kisses 💋</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+    <h1 class="big-love">I LOVE YOU RANJUUU 💕</h1>
+    <h2>Happy Valentine’s Day 💖</h2>
+    <h2>To my today, tomorrow and forever 💕</h2>
+    <h1 style="margin-top:40px;">COME SOONNNN 😭💗</h1>
+</div>
+
+<script>
+let noCount = 0;
+
+const funny = [
+"You thought that was an option? 😤",
+"Nice try. Click YES 😌",
+"Wrong answer detected 💅",
+"System only accepts YES 💖",
+"Be serious now 😏"
+];
+
+function noLoop() {
+    document.getElementById("question").innerText = funny[noCount % funny.length];
+    noCount++;
+}
+
+function startFlow() {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function nextStep(step) {
+    document.querySelectorAll("body > div").forEach(d => d.classList.add("hidden"));
+    document.getElementById("step" + step).classList.remove("hidden");
+}
+
+function finalStep() {
+    document.querySelectorAll("body > div").forEach(d => d.classList.add("hidden"));
+    document.getElementById("final").classList.remove("hidden");
+    heartConfetti();
+}
+
+function heartConfetti() {
+    for (let i = 0; i < 100; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
